@@ -2,6 +2,52 @@
 
 Accountability through consequence. Set a goal, stake real money, and commit. Succeed and get it back. Fail and it goes to a charity you'd rather not donate to.
 
+The pain of potential loss is a stronger motivator than any reminder notification.
+
+## How it works
+
+1. Create a goal and set a stake amount
+2. Pick a charity your money goes to if you fail
+3. Pay your stake — it's held in escrow
+4. Check in daily or weekly as proof
+5. Complete the goal → full refund. Miss too many check-ins → donation goes out
+
+## Features
+
+**Goals**
+
+Set a personal goal with a title, category, duration (7–90 days), and check-in frequency. Choose how check-ins are verified — self-report, photo proof, or peer verification. Your streak and check-in count are tracked throughout. Goals move through statuses: pending payment → active → completed or failed.
+
+**Pods**
+
+Group accountability. A pod is a shared commitment where multiple people stake money on the same goal. Each member stakes independently. The pod creator sets the minimum stake, duration, and goal description. Anyone can browse public pods and join. Members can see each other's streaks and progress, which adds social pressure on top of financial pressure.
+
+**Payments**
+
+Razorpay handles all transactions. Your stake is held as a pending order until payment is verified. Once confirmed, your goal goes active and your start/end dates are locked in. Refund and donation flows are handled automatically on goal completion or failure.
+
+**Authentication**
+
+Email and password signup via BetterAuth. Sessions are cookie-based and persist across all routes. Protected pages redirect to login if you're not authenticated.
+
+**Onboarding**
+
+After signup, a short flow asks for your focus area (fitness, finance, learning, etc.) and notification preferences. This is saved to your profile and used to surface relevant suggestions.
+
+**Dashboard**
+
+Overview of all your active goals, current streaks, and upcoming check-ins. Quick access to check in, create a new goal, or browse pods.
+
+**Wallet**
+
+Full transaction history — stakes, refunds, and donations — so you can track where your money went.
+
+## Who this is for
+
+- Anyone trying to build a habit or hit a goal where previous attempts failed without real stakes
+- Groups of friends who want to hold each other accountable (use pods)
+- People who respond better to loss aversion than positive reinforcement
+
 ## Tech Stack
 
 - **Frontend**: React 18, TypeScript, Vite, Tailwind CSS, shadcn/ui
@@ -19,7 +65,7 @@ Accountability through consequence. Set a goal, stake real money, and commit. Su
 **1. Clone and install dependencies**
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/Anishg198/ConsequenceClub.git
 cd ConsequenceClub
 npm install
 ```
@@ -32,8 +78,6 @@ mysql -u root -e "CREATE USER 'ccclub'@'localhost' IDENTIFIED BY 'ccclub123'; GR
 ```
 
 **3. Create the config directory and database config file**
-
-The app reads database credentials from a JSON config file. Create the directory and file:
 
 ```bash
 mkdir -p .alloc
@@ -85,15 +129,11 @@ The app will be available at `http://localhost:5174`.
 
 ## Keeping secrets out of Git
 
-The `.alloc/` directory contains your database credentials. Add it to `.gitignore` so it is never committed:
+The `.alloc/` directory contains your database credentials and is already in `.gitignore`. Never commit it.
 
-```
-.alloc/
-```
+Pass Razorpay keys and `BETTER_AUTH_SECRET` as environment variables at startup as shown above, or store them in a `.env` file (also in `.gitignore`). Never hardcode them in source files.
 
-**Never hardcode Razorpay keys or any secrets directly in code or shell history.** Pass them as environment variables at startup as shown above, or use a `.env` file (also in `.gitignore`).
-
-If you accidentally commit a secret, rotate it immediately from the Razorpay dashboard and revoke the exposed key.
+If you accidentally commit a secret, rotate it immediately from the Razorpay dashboard and treat the exposed key as compromised.
 
 ## Seeding sample data
 
@@ -101,20 +141,6 @@ To populate the database with sample users, goals, and pods:
 
 ```bash
 node seed.mjs
-```
-
-## Project structure
-
-```
-src/
-  pages/          # Route-level page components
-  components/     # Reusable UI components
-  layouts/        # Page layout wrappers
-  lib/            # Auth client and utilities
-  server/
-    api/          # API route handlers
-    db/           # Drizzle schema and client
-    lib/          # Server-side helpers
 ```
 
 ## Available scripts
