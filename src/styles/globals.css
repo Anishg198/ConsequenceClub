@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light theme — crisp white base, ink-black type, amber primary */
+    --background: 0 0% 99%;
+    --foreground: 220 20% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 8%;
+    --primary: 38 95% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 20% 8%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 220 16% 96%;
+    --muted-foreground: 220 10% 50%;
+    --accent: 38 95% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 14% 90%;
+    --input: 220 14% 90%;
+    --ring: 38 95% 50%;
+
+    /* Charts */
+    --chart-1: 37 92% 80%;
+    --chart-2: 38 92% 65%;
+    --chart-3: 38 92% 50%;
+    --chart-4: 38 92% 35%;
+    --chart-5: 38 92% 20%;
+
+    /* Sidebar */
+    --sidebar: 220 16% 96%;
+    --sidebar-foreground: 220 20% 8%;
+    --sidebar-primary: 38 95% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 38 95% 50%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 220 14% 90%;
+    --sidebar-ring: 38 95% 50%;
+
+    /* Typography */
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-heading: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: ui-serif, Georgia, "Times New Roman", serif;
+    --font-mono: ui-monospace, "SF Mono", Monaco, Consolas, "Courier New", monospace;
+
+    /* Border Radius */
+    --radius: 0.625rem;
+
+    /* Shadows — crisper for light theme */
+    --shadow-2xs: 0 1px 2px 0px hsl(220 20% 8% / 0.04);
+    --shadow-xs: 0 1px 3px 0px hsl(220 20% 8% / 0.06);
+    --shadow-sm: 0 1px 3px 0px hsl(220 20% 8% / 0.08), 0 1px 2px -1px hsl(220 20% 8% / 0.06);
+    --shadow: 0 2px 8px -1px hsl(220 20% 8% / 0.10), 0 1px 3px -1px hsl(220 20% 8% / 0.06);
+    --shadow-md: 0 4px 12px -2px hsl(220 20% 8% / 0.10), 0 2px 6px -2px hsl(220 20% 8% / 0.06);
+    --shadow-lg: 0 8px 24px -4px hsl(220 20% 8% / 0.12), 0 4px 8px -4px hsl(220 20% 8% / 0.06);
+    --shadow-xl: 0 16px 40px -8px hsl(220 20% 8% / 0.14), 0 8px 16px -8px hsl(220 20% 8% / 0.06);
+    --shadow-2xl: 0 24px 64px -12px hsl(220 20% 8% / 0.20);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading) !important;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .animate-in {
+    animation-duration: 0.2s;
+    animation-fill-mode: both;
+  }
+
+  .fade-in {
+    animation-name: fadeIn;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Amber glow utility */
+  .glow-amber {
+    box-shadow: 0 0 0 1px hsl(38 95% 50% / 0.2), 0 4px 24px hsl(38 95% 50% / 0.25);
+  }
+
+  .glow-amber-lg {
+    box-shadow: 0 0 0 1px hsl(38 95% 50% / 0.25), 0 8px 40px hsl(38 95% 50% / 0.35);
+  }
+
+  /* Ink stripe pattern */
+  .bg-ink-grid {
+    background-image:
+      linear-gradient(to right, hsl(220 20% 8% / 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(220 20% 8% / 0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  /* Amber dot pattern */
+  .bg-amber-dots {
+    background-image: radial-gradient(hsl(38 95% 50% / 0.15) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
